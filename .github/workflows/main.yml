@@ -1,0 +1,27 @@
+# Name of your workflow. Displayed in the "Actions" tab on GitHub.
+name: First CI Pipeline
+
+# The "on" section defines when this workflow should run.
+# Here: Every time code is pushed to the "main" branch.
+on:
+  push:
+    branches: [ "main" ]
+
+# "jobs" defines the tasks to be executed.
+jobs:
+  # The name of our first job. You can name it whatever you like.
+  build-and-test:
+    # "runs-on" specifies which type of server the job should run on.
+    # "ubuntu-latest" is a standard, fresh Linux server.
+    runs-on: ubuntu-latest
+
+    # "steps" is a list of the commands to be executed in sequence.
+    steps:
+      # Step 1: A standard action that checks out your code onto the runner.
+      - name: Check out repository code
+        uses: actions/checkout@v4
+
+      # Step 2: Our own simple step.
+      - name: Print a greeting
+        # "run" executes a command in the server's terminal.
+        run: echo "Hello, World! My first pipeline is working!"
